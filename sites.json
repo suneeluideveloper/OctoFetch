@@ -1,0 +1,92 @@
+[
+    {
+        "id": "cea_tenders",
+        "name": "CEA Tenders",
+        "url": "https://cea.nic.in/tenders/?lang=en",
+        "type": "CEA"
+    },
+    {
+        "id": "uperc_new",
+        "name": "UPERC What's New",
+        "url": "https://www.uperc.org/WhatNew.aspx",
+        "type": "UPERC"
+    },
+    {
+        "id": "derc_notices",
+        "name": "DERC Public Notices",
+        "url": "https://www.derc.gov.in/notices/public-notice",
+        "type": "DERC"
+    },
+    {
+        "id": "nrldc_tenders",
+        "name": "NRLDC Tenders",
+        "url": "https://nrldc.in/tender",
+        "type": "NRLDC"
+    },
+    {
+        "id": "powermin_home",
+        "name": "PowerMin Home",
+        "url": "https://powermin.gov.in/en",
+        "type": "PowerMin"
+    },
+    {
+        "id": "grid_india_tenders",
+        "name": "Grid India Tenders",
+        "url": "https://grid-india.in/tenders/open-tender/",
+        "type": "GridIndia"
+    },
+    {
+        "id": "cerc_public_notice",
+        "name": "CERC Public Notices",
+        "url": "https://cercind.gov.in/public-notice.html",
+        "type": "CERC"
+    },
+    {
+        "id": "cerc_draft_reg",
+        "name": "CERC Draft Regulations",
+        "url": "https://cercind.gov.in/Draft_reg.html",
+        "type": "CERC"
+    },
+    {
+        "id": "cerc_disc_paper",
+        "name": "CERC Discussion Papers",
+        "url": "https://cercind.gov.in/Disc_Paper.html",
+        "type": "CERC"
+    },
+    {
+        "id": "cerc_work_paper",
+        "name": "CERC Working Papers",
+        "url": "https://cercind.gov.in/Work_Paper.html",
+        "type": "CERC"
+    },
+    {
+        "id": "cerc_study_rep",
+        "name": "CERC Study Reports",
+        "url": "https://cercind.gov.in/Study_Rep.html",
+        "type": "CERC"
+    },
+    {
+        "id": "cerc_mop_rules",
+        "name": "CERC MoP Rules",
+        "url": "https://cercind.gov.in/MoP_Rules.html",
+        "type": "CERC"
+    },
+    {
+        "id": "cerc_current_reg",
+        "name": "CERC Current Regulations",
+        "url": "https://cercind.gov.in/Current_reg.html",
+        "type": "CERC"
+    },
+    {
+        "id": "cerc_annual_report",
+        "name": "CERC Annual Reports",
+        "url": "https://cercind.gov.in/annual_report.html",
+        "type": "CERC"
+    },
+    {
+        "id": "cerc_recent_orders",
+        "name": "CERC Recent Orders",
+        "url": "https://cercind.gov.in/recent_orders.html",
+        "type": "CERC"
+    }
+]

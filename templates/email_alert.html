@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Regulatory Update</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            color: #334155;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 32px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .badge {
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .meta-item label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .meta-item p {
+            margin: 0;
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .greeting {
+            font-size: 15px;
+            color: #334155;
+            margin-bottom: 16px;
+        }
+
+        .context-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #38bdf8;
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .relaxations-list {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px 16px 16px 32px;
+            margin: 0;
+        }
+
+        .relaxations-list li {
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .relaxations-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .entities-box {
+            background-color: #fff7ed;
+            border: 1px solid #ffedd5;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #9a3412;
+        }
+
+        .entities-label {
+            font-weight: 600;
+            color: #c2410c;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            background-color: #0f172a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-top: 24px;
+            transition: background-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .cta-button:hover {
+            background-color: #334155;
+        }
+
+        .footer {
+            background-color: #f8fafc;
+            padding: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Mobile adjustment */
+        @media (max-width: 480px) {
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">{SOURCE}</span>
+            <h1>{TITLE}</h1>
+        </div>
+        <div class="content">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <label>Publication Date</label>
+                    <p>{DATE}</p>
+                </div>
+                <div class="meta-item">
+                    <label>Document Type</label>
+                    <p>PDF Document</p>
+                </div>
+            </div>
+
+            <p class="greeting">Dear Sir(s),</p>
+
+            <div class="context-box">
+                {VAL_CONTEXT}
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <span>📋 Key Relaxations</span>
+                </div>
+                <ul class="relaxations-list">
+                    {VAL_RELAXATIONS}
+                </ul>
+            </div>
+
+            <div class="entities-box">
+                <span class="entities-label">Applicable to:</span> {VAL_ENTITIES}
+            </div>
+
+            <a href="{LINK}" class="cta-button">Download Original Document</a>
+        </div>
+        <div class="footer">
+            <p>Generated by OctoFetch powered by Coverbill • {TIMESTAMP}</p>
+        </div>
+    </div>
+</body>
+
+</html>

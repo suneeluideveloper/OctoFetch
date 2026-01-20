@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OctoFetch powered by Coverbill</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --accent: #38bdf8;
+            --surface: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-hover:hover {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transform: translateY(-4px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .5;
+            }
+        }
+
+        .card-anim {
+            animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .sidebar-item-active {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border-right: 2px solid #38bdf8;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col md:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full md:w-64 glass border-r border-white/5 p-6 flex flex-col gap-8 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center shadow-lg shadow-sky-500/20">
+                <i data-lucide="zap" class="text-white w-6 h-6"></i>
+            </div>
+            <h2 class="text-xl font-bold tracking-tight">OctoFetch</h2>
+        </div>
+
+        <nav class="flex flex-col gap-2">
+            <a href="index.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-all text-sky-400 bg-white/5 border-r-2 border-sky-400">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                <span class="font-medium">Overview</span>
+            </a>
+            <!-- Client-side navigation simulation replaced with simple links for multi-page simplicity -->
+            <a href="settings.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-all text-slate-400">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+                <span class="font-medium">Settings</span>
+            </a>
+        </nav>
+
+        <div class="mt-auto">
+            <div id="status-indicator"
+                class="flex flex-col gap-2 p-4 rounded-2xl bg-slate-900/50 border border-white/5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold uppercase text-slate-500">System Status</span>
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                </div>
+                <p id="status-text" class="text-sm font-semibold">Ready</p>
+                <div id="mini-progress-bg" class="hidden w-full h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                    <div id="mini-progress-bar" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 md:p-10 max-h-screen overflow-y-auto relative">
+        <!-- Floating Header (Source specific) -->
+        <div id="view-title-container" class="flex justify-between items-center mb-10 card-anim">
+            <div>
+                <h1 id="view-title" class="text-4xl font-bold mb-2">Dashboard</h1>
+                <p id="view-subtitle" class="text-slate-400">Welcome back, manager.</p>
+            </div>
+            <button id="run-btn" onclick="runScraper()"
+                class="px-6 py-3 bg-sky-500 hover:bg-sky-400 transition-all font-semibold rounded-2xl flex items-center gap-2 shadow-xl shadow-sky-500/20 active:scale-95 group">
+                <i data-lucide="play" class="w-5 h-5 group-hover:fill-current"></i>
+                Sync Data
+            </button>
+        </div>
+
+        <!-- Progress Overlay (Only when running) -->
+        <div id="global-progress" class="hidden mb-10 card-anim">
+            <div class="glass p-6 rounded-3xl border-sky-500/20">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="loader-2" class="w-5 h-5 text-sky-400 animate-spin"></i>
+                        <span class="font-semibold text-sky-400">Scraping in progress...</span>
+                    </div>
+                    <span id="progress-percent" class="text-2xl font-bold text-sky-400">0%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-sky-500 transition-all duration-700" style="width: 0%">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: OVERVIEW -->
+        <div id="view-overview" class="view hidden">
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="glass p-6 rounded-3xl card-anim" style="animation-delay: 0.1s">
+                    <p class="text-slate-500 text-sm font-medium mb-1">Total Verified Items</p>
+                    <h3 id="total-count" class="text-4xl font-bold">---</h3>
+                    <div class="mt-4 flex items-center gap-2 text-emerald-400 text-xs font-bold">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        <span>Live Database</span>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-3xl card-anim" style="animation-delay: 0.2s">
+                    <p class="text-slate-500 text-sm font-medium mb-1">Last Update</p>
+                    <h3 id="last-run" class="text-xl font-bold truncate">Never</h3>
+                    <p class="mt-4 text-slate-500 text-[10px] font-bold uppercase tracking-widest">Automatic Fetch</p>
+                </div>
+                <div class="glass p-6 rounded-3xl card-anim" style="animation-delay: 0.3s">
+                    <p class="text-slate-500 text-sm font-medium mb-1">Data Health</p>
+                    <h3 class="text-4xl font-bold text-emerald-400">100%</h3>
+                    <p class="mt-4 text-slate-500 text-[10px] font-bold uppercase tracking-widest">Everything Normal</p>
+                </div>
+            </div>
+
+            <h2 class="text-2xl font-bold mb-6">Choose a Source</h2>
+            <div id="source-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Source cards injected here -->
+            </div>
+        </div>
+
+        <!-- VIEW: SOURCE DETAIL -->
+        <div id="view-source-detail" class="view hidden">
+            <button onclick="setView('overview')"
+                class="flex items-center gap-2 text-slate-400 hover:text-sky-400 mb-6 transition-colors font-medium">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Back to Dashboard
+            </button>
+            <div class="glass rounded-3xl overflow-hidden card-anim">
+                <div class="p-8 border-b border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <h2 id="detail-source-name" class="text-2xl font-bold mb-1">---</h2>
+                            <p id="detail-source-count" class="text-sm text-slate-500">Loading records...</p>
+                        </div>
+                        <button id="sync-single-btn" onclick="runSingleScraper()"
+                            class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 transition-all font-semibold rounded-xl flex items-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 text-sm">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            Sync This Site
+                        </button>
+                    </div>
+                    <div class="relative w-full md:w-80">
+                        <i data-lucide="search"
+                            class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500"></i>
+                        <input type="text" id="search" placeholder="Filter these results..."
+                            class="w-full bg-slate-800/50 border border-white/10 rounded-2xl py-3 pl-12 pr-6 text-sm focus:outline-none focus:border-sky-500/50 transition-all shadow-inner">
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="bg-slate-900/50 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
+                                <th class="px-8 py-4">Release Date</th>
+                                <th class="px-8 py-4">Title & Description</th>
+                                <th class="px-8 py-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-table" class="divide-y divide-white/5">
+                            <!-- Rows -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="loading" class="p-20 text-center">
+                    <div class="flex flex-col items-center gap-4">
+                        <i data-lucide="loader-2" class="w-10 h-10 text-sky-500 animate-spin"></i>
+                        <p class="text-slate-500 font-medium">Crunching data...</p>
+                    </div>
+                </div>
+                <div id="empty" class="hidden p-20 text-center">
+                    <p class="text-slate-500 font-medium">No records found for this source.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        console.log("Script execution started");
+        const API_BASE = 'http://localhost:8000';
+        let allData = [];
+        let configuredSites = [];
+        let currentView = 'overview';
+        let currentSourceFilter = null;
+        const colorPalette = ['sky', 'purple', 'emerald', 'orange', 'indigo', 'rose', 'amber', 'cyan', 'lime'];
+
+        // Safe Lucide Init
+        function initIcons() {
+            if (window.lucide) {
+                lucide.createIcons();
+            } else {
+                console.warn("Lucide icons not loaded");
+            }
+        }
+
+        function setView(view, sourceName = null) {
+            currentView = view;
+            currentSourceFilter = sourceName;
+            document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+
+            if (view === 'overview') {
+                document.getElementById('view-overview').classList.remove('hidden');
+                document.getElementById('view-title').innerText = "Dashboard";
+                document.getElementById('view-subtitle').innerText = "Global view of your extraction empire.";
+                const nav = document.getElementById('nav-overview');
+                if (nav) nav.classList.add('sidebar-item-active');
+
+                renderSourceGrid();
+            } else if (view === 'source-detail') {
+                document.getElementById('view-source-detail').classList.remove('hidden');
+                document.getElementById('view-title').innerText = sourceName;
+                document.getElementById('view-subtitle').innerText = "Detailed records for selected source.";
+                document.getElementById('detail-source-name').innerText = sourceName;
+                const nav = document.getElementById('nav-overview');
+                if (nav) nav.classList.remove('sidebar-item-active');
+
+                renderDataTable();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            initIcons();
+        }
+
+        async function fetchStatus() {
+            try {
+                const res = await fetch(`${API_BASE}/status`);
+                const status = await res.json();
+                const dot = document.getElementById('status-dot');
+                const text = document.getElementById('status-text');
+                const runBtn = document.getElementById('run-btn');
+                const globalProgress = document.getElementById('global-progress');
+                const progressBar = document.getElementById('progress-bar');
+                const miniProgressBg = document.getElementById('mini-progress-bg');
+                const miniProgressBar = document.getElementById('mini-progress-bar');
+                const progressPercent = document.getElementById('progress-percent');
+
+                if (status.is_running) {
+                    if (dot) dot.className = "w-2 h-2 rounded-full bg-sky-500 pulse shadow-[0_0_10px_#38bdf8]";
+                    if (text) text.innerText = "Syncing...";
+                    if (runBtn) {
+                        runBtn.disabled = true;
+                        runBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                    }
+                    if (globalProgress) globalProgress.classList.remove('hidden');
+                    if (miniProgressBg) miniProgressBg.classList.remove('hidden');
+                    if (progressBar) progressBar.style.width = status.progress + '%';
+                    if (miniProgressBar) miniProgressBar.style.width = status.progress + '%';
+                    if (progressPercent) progressPercent.innerText = status.progress + '%';
+                } else {
+                    if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]";
+                    if (text) text.innerText = "Ready";
+                    if (runBtn) {
+                        runBtn.disabled = false;
+                        runBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    }
+                    if (globalProgress) globalProgress.classList.add('hidden');
+                    if (miniProgressBg) miniProgressBg.classList.add('hidden');
+                    if (status.last_run_time && document.getElementById('last-run')) {
+                        document.getElementById('last-run').innerText = status.last_run_time;
+                    }
+                }
+            } catch (e) { console.error("Error fetching status:", e); }
+        }
+
+        async function fetchSites() {
+            try {
+                console.log("Fetching sites...");
+                const res = await fetch(`${API_BASE}/sites`);
+                configuredSites = await res.json();
+                console.log("Sites fetched:", configuredSites.length);
+                renderSourceGrid();
+            } catch (e) { console.error("Failed to fetch sites", e); }
+        }
+
+        async function fetchData() {
+            try {
+                console.log("Fetching data...");
+                const res = await fetch(`${API_BASE}/data`);
+                const result = await res.json();
+                allData = result.data || [];
+                console.log("Data loaded, count:", allData.length);
+
+                const totalCountEl = document.getElementById('total-count');
+                if (totalCountEl) totalCountEl.innerText = allData.length;
+
+                renderSourceGrid();
+                if (currentView === 'source-detail') renderDataTable();
+
+                const loading = document.getElementById('loading');
+                if (loading) loading.classList.add('hidden');
+            } catch (e) { console.error("Error in fetchData:", e); }
+        }
+
+        function renderSourceGrid() {
+            const grid = document.getElementById('source-grid');
+            if (currentView !== 'overview' || !grid) return;
+            grid.innerHTML = '';
+
+            if (configuredSites.length === 0) {
+                grid.innerHTML = '<p class="text-slate-500 col-span-full text-center">No sources configured. Go to Settings to add one.</p>';
+                return;
+            }
+
+            configuredSites.forEach((site, idx) => {
+                // Determine color based on index
+                const color = colorPalette[idx % colorPalette.length];
+
+                // Count items matching this site's name OR type (fallback)
+                const count = allData.filter(d => d.Source === site.name || d.Source === site.type).length;
+
+                const card = document.createElement('div');
+                card.className = `glass glass-hover p-6 rounded-3xl cursor-pointer card-anim relative group overflow-hidden border-t border-white/5`;
+                card.style.animationDelay = `${idx * 0.05}s`;
+                card.onclick = () => setView('source-detail', site.name);
+
+                // Card HTML content (simplified for brevity match)
+                card.innerHTML = `
+                    <div class="absolute top-0 right-0 p-3 opacity-20 group-hover:opacity-100 transition-opacity">
+                         <i data-lucide="external-link" class="w-5 h-5 text-${color}-400"></i>
+                    </div>
+                
+                    <div class="mb-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-${color}-500/10 text-${color}-400 text-[10px] font-bold uppercase tracking-wider mb-2 border border-${color}-500/20">
+                            ${site.type}
+                        </span>
+                        <h3 class="font-outfit font-bold text-xl leading-tight text-white/90 group-hover:text-white transition-colors line-clamp-2 h-14">
+                            ${site.name}
+                        </h3>
+                    </div>
+                    
+                    <div class="flex items-end justify-between mt-4">
+                         <div>
+                             <span class="text-4xl font-bold tracking-tight text-white">${count}</span>
+                             <p class="text-xs text-slate-500 font-medium uppercase mt-1">Total Items</p>
+                         </div>
+                         <div class="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-${color}-500 group-hover:text-white transition-all">
+                             <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                         </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-${color}-500/50 to-transparent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+                `;
+                grid.appendChild(card);
+            });
+            initIcons();
+        }
+
+        function renderDataTable() {
+            const tbody = document.getElementById('data-table');
+            const searchEl = document.getElementById('search');
+            if (!tbody || !searchEl) return;
+
+            const searchVal = searchEl.value.toLowerCase();
+            tbody.innerHTML = '';
+
+            // Find config to get the type for fallback matching
+            const siteConfig = configuredSites.find(s => s.name === currentSourceFilter);
+
+            let filtered = [];
+            if (siteConfig) {
+                // Robust matched: Name OR Type
+                filtered = allData.filter(d => d.Source === siteConfig.name || d.Source === siteConfig.type);
+            } else {
+                // Fallback if config not found (shouldn't happen usually)
+                filtered = allData.filter(d => d.Source === currentSourceFilter);
+            }
+
+            if (searchVal) {
+                filtered = filtered.filter(d =>
+                    (d.Title || '').toLowerCase().includes(searchVal) ||
+                    (d.Date || '').toLowerCase().includes(searchVal)
+                );
+            }
+            const countEl = document.getElementById('detail-source-count');
+            if (countEl) countEl.innerText = `${filtered.length} items found`;
+
+            const emptyEl = document.getElementById('empty');
+            if (filtered.length === 0) {
+                if (emptyEl) emptyEl.classList.remove('hidden');
+            } else {
+                if (emptyEl) emptyEl.classList.add('hidden');
+                filtered.slice(0, 100).forEach(item => {
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-white/[0.02] transition-colors group border-b border-white/5 last:border-0";
+                    row.innerHTML = `<td class="px-8 py-5 text-sm font-medium text-slate-400 whitespace-nowrap font-mono">${item.Date || '---'}</td><td class="px-8 py-5"><p class="text-sm font-semibold text-slate-200 line-clamp-2 w-full group-hover:text-sky-400 transition-colors">${item.Title || 'No Title'}</p></td><td class="px-8 py-5 text-right"><a href="${item.Link}" target="_blank" class="p-2 bg-sky-500/10 hover:bg-sky-500 hover:text-white rounded-lg inline-flex items-center text-sky-400 transition-all border border-sky-500/20"><span class="text-xs font-bold mr-2">PDF</span><i data-lucide="download" class="w-4 h-4"></i></a></td>`;
+                    tbody.appendChild(row);
+                });
+            }
+            initIcons();
+        }
+
+        async function runScraper() {
+            try {
+                await fetch(`${API_BASE}/run`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                fetchStatus();
+            } catch (e) { alert("Server connection lost"); }
+        }
+
+        async function runSingleScraper() {
+            // Find site ID from current source filter
+            const siteConfig = configuredSites.find(s => s.name === currentSourceFilter);
+            if (!siteConfig) {
+                alert("Site configuration not found");
+                return;
+            }
+
+            try {
+                await fetch(`${API_BASE}/run`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ site_id: siteConfig.id })
+                });
+                fetchStatus();
+            } catch (e) { alert("Server connection lost"); }
+        }
+
+        document.getElementById('search').addEventListener('input', renderDataTable);
+
+        // Bootstrap
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("DOM ready, initializing...");
+            initIcons();
+            setView('overview');
+            fetchSites().then(() => fetchData());
+            fetchStatus();
+            setInterval(fetchStatus, 3000);
+            setInterval(fetchData, 10000);
+        });
+    </script>
+</body>
+
+</html>

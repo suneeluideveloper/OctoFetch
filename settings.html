@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - OctoFetch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style type="text/tailwindcss">
+        :root {
+            --bg-dark: #020617;
+            --accent: #38bdf8;
+            --surface: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .input-field {
+            @apply w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500/50 transition-all;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col md:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full md:w-64 glass border-r border-white/5 p-6 flex flex-col gap-8 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center shadow-lg shadow-sky-500/20">
+                <i data-lucide="zap" class="text-white w-6 h-6"></i>
+            </div>
+            <h2 class="text-xl font-bold tracking-tight">OctoFetch</h2>
+        </div>
+
+        <nav class="flex flex-col gap-2">
+            <a href="index.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition-all text-slate-400">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                <span class="font-medium">Overview</span>
+            </a>
+            <a href="settings.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/5 text-sky-400 border-r-2 border-sky-400">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+                <span class="font-medium">Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 md:p-10 max-h-screen overflow-y-auto">
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-4xl font-bold mb-2">Settings</h1>
+                <p class="text-slate-400">Manage your scraping targets.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Add New Site Form -->
+            <div class="glass p-8 rounded-3xl lg:col-span-1 h-fit">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-sky-400"></i>
+                    Add New Source
+                </h3>
+                <form id="add-site-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Source Name</label>
+                        <input type="text" id="site-name" required placeholder="e.g. My New Site"
+                            class="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500/50 transition-all text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Target URL</label>
+                        <input type="url" id="site-url" required placeholder="https://example.com/tenders"
+                            class="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500/50 transition-all text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Scraper Type</label>
+                        <select id="site-type" required
+                            class="w-full bg-slate-800/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500/50 transition-all text-white appearance-none">
+                            <option value="" disabled selected>Select a type...</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3 bg-sky-500 hover:bg-sky-400 text-white font-bold rounded-xl shadow-lg shadow-sky-500/20 transition-all mt-4">
+                        Add Source
+                    </button>
+                </form>
+            </div>
+
+            <!-- Existing Sites List -->
+            <div class="glass rounded-3xl lg:col-span-2 overflow-hidden">
+                <div class="p-6 border-b border-white/5">
+                    <h3 class="text-xl font-bold">Active Sources</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-900/50 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
+                            <tr>
+                                <th class="px-6 py-4">Name</th>
+                                <th class="px-6 py-4">URL</th>
+                                <th class="px-6 py-4">Type</th>
+                                <th class="px-6 py-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sites-table" class="divide-y divide-white/5">
+                            <!-- Injected rows -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="loading-sites" class="p-10 text-center text-slate-500 text-sm">Loading...</div>
+                <div id="no-sites" class="hidden p-10 text-center text-slate-500 text-sm">No sources configured.</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+        const API_BASE = 'http://localhost:8000';
+
+        async function loadTypes() {
+            try {
+                const res = await fetch(`${API_BASE}/scraper-types`);
+                const types = await res.json();
+                const select = document.getElementById('site-type');
+                types.forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = t;
+                    opt.innerText = t;
+                    select.appendChild(opt);
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        async function loadSites() {
+            document.getElementById('loading-sites').classList.remove('hidden');
+            document.getElementById('sites-table').innerHTML = '';
+            try {
+                const res = await fetch(`${API_BASE}/sites`);
+                const sites = await res.json();
+
+                document.getElementById('loading-sites').classList.add('hidden');
+
+                if (sites.length === 0) {
+                    document.getElementById('no-sites').classList.remove('hidden');
+                    return;
+                }
+
+                document.getElementById('no-sites').classList.add('hidden');
+                const tbody = document.getElementById('sites-table');
+
+                sites.forEach(site => {
+                    const row = document.createElement('tr');
+                    row.className = "hover:bg-white/[0.02] transition-colors";
+                    row.innerHTML = `
+                        <td class="px-6 py-4 font-medium text-slate-200">${site.name}</td>
+                        <td class="px-6 py-4 text-xs text-slate-400 font-mono truncate max-w-[200px]" title="${site.url}">${site.url}</td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-1 rounded bg-white/10 text-xs font-bold text-slate-300 border border-white/5">${site.type}</span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button onclick="deleteSite('${site.id}')" class="p-2 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 rounded-lg transition-all" title="Delete">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                lucide.createIcons();
+            } catch (e) { console.error(e); }
+        }
+
+        async function deleteSite(id) {
+            if (!confirm('Are you sure you want to remove this source?')) return;
+            try {
+                await fetch(`${API_BASE}/sites/${id}`, { method: 'DELETE' });
+                loadSites();
+            } catch (e) { alert('Error deleting site'); }
+        }
+
+        document.getElementById('add-site-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('site-name').value;
+            const url = document.getElementById('site-url').value;
+            const type = document.getElementById('site-type').value;
+
+            try {
+                await fetch(`${API_BASE}/sites`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, url, type })
+                });
+                document.getElementById('add-site-form').reset();
+                loadSites();
+            } catch (e) { alert('Error adding site'); }
+        });
+
+        // Init
+        loadTypes();
+        loadSites();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+Subject: Alert: Test Source - Test Notification Title
+--------------------------------------------------
+New Item Detected at 2026-01-13 11:51:20
+
+Source: Test Source
+Date: 2023-10-27
+Title: Test Notification Title
+Link: http://example.com/test_doc.pdf
+PDF Downloaded: path/to/test_doc.pdf
