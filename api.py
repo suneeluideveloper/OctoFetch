@@ -67,15 +67,15 @@ def get_data():
         return {"data": []}
     
     try:
-        # Read all sheets and combine for a global view
-        xlsx = pd.ExcelFile(OUTPUT_FILE)
+        # Read all sheets and combine for a global view using a context manager to avoid locking
         all_data = []
-        for sheet_name in xlsx.sheet_names:
-            df = pd.read_excel(xlsx, sheet_name=sheet_name)
-            # Only set Source if it doesn't exist (backward compatibility)
-            if 'Source' not in df.columns:
-                 df['Source'] = sheet_name
-            all_data.append(df)
+        with pd.ExcelFile(OUTPUT_FILE) as xlsx:
+            for sheet_name in xlsx.sheet_names:
+                df = pd.read_excel(xlsx, sheet_name=sheet_name)
+                # Only set Source if it doesn't exist (backward compatibility)
+                if 'Source' not in df.columns:
+                     df['Source'] = sheet_name
+                all_data.append(df)
         
         if not all_data:
             return {"data": []}
@@ -86,6 +86,7 @@ def get_data():
         return {"data": data}
     except Exception as e:
         return {"error": str(e), "data": []}
+
 
 # --- Sites Management ---
 

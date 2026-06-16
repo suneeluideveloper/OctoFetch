@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Regulatory Update</title>
+    <title>Regulatory Summary Report</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -15,7 +15,7 @@
         }
 
         .container {
-            max-width: 600px;
+            max-width: 640px;
             margin: 40px auto;
             background-color: #ffffff;
             border-radius: 16px;
@@ -32,7 +32,7 @@
         .header h1 {
             color: #ffffff;
             margin: 0;
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 600;
             letter-spacing: 0.5px;
             line-height: 1.4;
@@ -49,6 +49,19 @@
             letter-spacing: 1px;
             display: inline-block;
             margin-bottom: 12px;
+        }
+
+        .doc-type-badge {
+            background-color: #a78bfa;
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-top: 10px;
         }
 
         .content {
@@ -71,12 +84,46 @@
             color: #64748b;
             font-weight: 600;
             margin-bottom: 4px;
+            letter-spacing: 0.5px;
         }
 
         .meta-item p {
             margin: 0;
             font-weight: 500;
             color: #0f172a;
+            font-size: 14px;
+        }
+
+        .party-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .party-item {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 12px 16px;
+        }
+
+        .party-item label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .party-item p {
+            margin: 0;
+            font-weight: 500;
+            color: #0f172a;
+            font-size: 14px;
         }
 
         .greeting {
@@ -85,32 +132,43 @@
             margin-bottom: 16px;
         }
 
-        .context-box {
-            background-color: #f8fafc;
-            border-left: 4px solid #38bdf8;
-            padding: 16px;
-            border-radius: 0 8px 8px 0;
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 24px;
-        }
-
         .section {
             margin-bottom: 24px;
         }
 
         .section-title {
             color: #0f172a;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
             margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
+            letter-spacing: 0.5px;
         }
 
-        .relaxations-list {
+        .background-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #38bdf8;
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .issue-box {
+            background-color: #fefce8;
+            border-left: 4px solid #facc15;
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .order-list {
             background-color: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
@@ -118,15 +176,19 @@
             margin: 0;
         }
 
-        .relaxations-list li {
+        .order-list li {
             color: #334155;
             font-size: 14px;
             line-height: 1.7;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
         }
 
-        .relaxations-list li:last-child {
+        .order-list li:last-child {
             margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
         }
 
         .entities-box {
@@ -141,6 +203,21 @@
         .entities-label {
             font-weight: 600;
             color: #c2410c;
+        }
+
+        .pending-box {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #991b1b;
+            margin-top: 16px;
+        }
+
+        .pending-label {
+            font-weight: 600;
+            color: #dc2626;
         }
 
         .cta-button {
@@ -176,6 +253,10 @@
             .meta-grid {
                 grid-template-columns: 1fr;
             }
+
+            .party-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -185,31 +266,57 @@
         <div class="header">
             <span class="badge">{SOURCE}</span>
             <h1>{TITLE}</h1>
+            <span class="doc-type-badge">{DOCUMENT_TYPE}</span>
         </div>
         <div class="content">
             <div class="meta-grid">
                 <div class="meta-item">
-                    <label>Publication Date</label>
-                    <p>{DATE}</p>
+                    <label>Reference</label>
+                    <p>{REFERENCE_NUMBER}</p>
                 </div>
                 <div class="meta-item">
-                    <label>Document Type</label>
-                    <p>PDF Document</p>
+                    <label>Date</label>
+                    <p>{DATE}</p>
+                </div>
+            </div>
+
+            <div class="party-grid">
+                <div class="party-item">
+                    <label>Petitioner</label>
+                    <p>{PETITIONER}</p>
+                </div>
+                <div class="party-item">
+                    <label>Respondent</label>
+                    <p>{RESPONDENT}</p>
                 </div>
             </div>
 
             <p class="greeting">Dear Sir(s),</p>
 
-            <div class="context-box">
-                {VAL_CONTEXT}
+            <div class="section">
+                <div class="section-title">
+                    <span>📋 Background</span>
+                </div>
+                <div class="background-box">
+                    {VAL_BACKGROUND}
+                </div>
             </div>
 
             <div class="section">
                 <div class="section-title">
-                    <span>📋 Key Relaxations</span>
+                    <span>⚖️ Issue</span>
                 </div>
-                <ul class="relaxations-list">
-                    {VAL_RELAXATIONS}
+                <div class="issue-box">
+                    {VAL_ISSUE}
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <span>📑 Order / Key Findings</span>
+                </div>
+                <ul class="order-list">
+                    {VAL_ORDER_SUMMARY}
                 </ul>
             </div>
 
@@ -217,10 +324,12 @@
                 <span class="entities-label">Applicable to:</span> {VAL_ENTITIES}
             </div>
 
+            {VAL_PENDING}
+
             <a href="{LINK}" class="cta-button">Download Original Document</a>
         </div>
         <div class="footer">
-            <p>Generated by OctoFetch powered by Coverbill • {TIMESTAMP}</p>
+            <p>Generated by OctoFetch powered by Coverbill &bull; {TIMESTAMP}</p>
         </div>
     </div>
 </body>

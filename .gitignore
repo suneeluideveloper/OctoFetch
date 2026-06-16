@@ -25,3 +25,13 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Scratch/utility scripts
+scratch/
+
+# Output/preview files
+pdf_preview_output*.txt
+
+# Test data files
+data/cerc_pdf_text.txt
+data/test_summary_output.json

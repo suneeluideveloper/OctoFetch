@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Regulatory Update</title>
+    <title>Regulatory Summary Report</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -15,7 +15,7 @@
         }
 
         .container {
-            max-width: 600px;
+            max-width: 640px;
             margin: 40px auto;
             background-color: #ffffff;
             border-radius: 16px;
@@ -32,9 +32,10 @@
         .header h1 {
             color: #ffffff;
             margin: 0;
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 600;
             letter-spacing: 0.5px;
+            line-height: 1.4;
         }
 
         .badge {
@@ -48,6 +49,19 @@
             letter-spacing: 1px;
             display: inline-block;
             margin-bottom: 12px;
+        }
+
+        .doc-type-badge {
+            background-color: #a78bfa;
+            color: #ffffff;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-top: 10px;
         }
 
         .content {
@@ -70,12 +84,52 @@
             color: #64748b;
             font-weight: 600;
             margin-bottom: 4px;
+            letter-spacing: 0.5px;
         }
 
         .meta-item p {
             margin: 0;
             font-weight: 500;
             color: #0f172a;
+            font-size: 14px;
+        }
+
+        .party-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .party-item {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 12px 16px;
+        }
+
+        .party-item label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .party-item p {
+            margin: 0;
+            font-weight: 500;
+            color: #0f172a;
+            font-size: 14px;
+        }
+
+        .greeting {
+            font-size: 15px;
+            color: #334155;
+            margin-bottom: 16px;
         }
 
         .section {
@@ -84,35 +138,86 @@
 
         .section-title {
             color: #0f172a;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             text-transform: uppercase;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
+            letter-spacing: 0.5px;
         }
 
-        .summary-box {
+        .background-box {
             background-color: #f8fafc;
             border-left: 4px solid #38bdf8;
             padding: 16px;
             border-radius: 0 8px 8px 0;
-            font-size: 15px;
-            line-height: 1.6;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 24px;
         }
 
-        .key-dates {
+        .issue-box {
+            background-color: #fefce8;
+            border-left: 4px solid #facc15;
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .order-list {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px 16px 16px 32px;
+            margin: 0;
+        }
+
+        .order-list li {
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .order-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .entities-box {
             background-color: #fff7ed;
             border: 1px solid #ffedd5;
             border-radius: 8px;
-            padding: 16px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #9a3412;
         }
 
-        .key-dates li {
+        .entities-label {
+            font-weight: 600;
             color: #c2410c;
-            font-weight: 500;
-            margin-bottom: 4px;
+        }
+
+        .pending-box {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #991b1b;
+            margin-top: 16px;
+        }
+
+        .pending-label {
+            font-weight: 600;
+            color: #dc2626;
         }
 
         .cta-button {
@@ -125,8 +230,9 @@
             text-align: center;
             border-radius: 12px;
             font-weight: 600;
-            margin-top: 32px;
+            margin-top: 24px;
             transition: background-color 0.2s;
+            box-sizing: border-box;
         }
 
         .cta-button:hover {
@@ -147,6 +253,10 @@
             .meta-grid {
                 grid-template-columns: 1fr;
             }
+
+            .party-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -154,58 +264,74 @@
 <body>
     <div class="container">
         <div class="header">
-            <span class="badge">CERC Current Regulations</span>
-            <h1>4. Writ Petition No. 8510/2012 filed by TANGEDCO Challenging the above Regulation dismissed by Hon'ble High Court of Madras vide judgment dated 14/09/2012</h1>
+            <span class="badge">CERC</span>
+            <h1>Draft Central Electricity Regulatory Commission (Terms and Conditions for Tariff determination from Renewable Energy Sources) Regulations, 2017. - 1.Public Notice</h1>
+            <span class="doc-type-badge">Explanatory Memorandum</span>
         </div>
         <div class="content">
             <div class="meta-grid">
                 <div class="meta-item">
-                    <label>Publication Date</label>
+                    <label>Reference</label>
                     <p>N/A</p>
                 </div>
                 <div class="meta-item">
-                    <label>Document Type</label>
-                    <p>PDF Document</p>
+                    <label>Date</label>
+                    <p>N/A</p>
+                </div>
+            </div>
+
+            <div class="party-grid">
+                <div class="party-item">
+                    <label>Petitioner</label>
+                    <p>Central Electricity Regulatory Commission (CERC)</p>
+                </div>
+                <div class="party-item">
+                    <label>Respondent</label>
+                    <p>Power Sector Stakeholders & Interested Persons</p>
+                </div>
+            </div>
+
+            <p class="greeting">Dear Sir(s),</p>
+
+            <div class="section">
+                <div class="section-title">
+                    <span>📋 Background</span>
+                </div>
+                <div class="background-box">
+                    In exercise of powers conferred under section 178 of the Electricity Act, 2003 (the Act), the Commission has made draft Central Electricity Regulatory Commission (Terms and Conditions for recognition and issuance of Renewable Energy Certificate for Renewable Energy Generation) (Second Amendment) Regulations, 2013, to amend the Central Electricity Regulatory Commission (T erms and Conditions for recognition and issuance of Renewable Energy Certificat e for Renewable Energy Generation) Regulations, 2010.
                 </div>
             </div>
 
             <div class="section">
                 <div class="section-title">
-                    <span>📋 Executive Summary (Table View)</span>
+                    <span>⚖️ Issue</span>
                 </div>
-                <table
-                    style="width: 100%; border-collapse: collapse; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; font-size: 14px;">
-                    <tr style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
-                        <td
-                            style="padding: 12px 16px; font-weight: 600; color: #475569; width: 30%; border-right: 1px solid #e2e8f0;">
-                            Summary</td>
-                        <td style="padding: 12px 16px; color: #0f172a;">No summary generated.</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid #e2e8f0;">
-                        <td
-                            style="padding: 12px 16px; font-weight: 600; color: #475569; width: 30%; border-right: 1px solid #e2e8f0;">
-                            Key Dates</td>
-                        <td style="padding: 12px 16px; color: #c2410c; background-color: #fff7ed;">N/A</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid #e2e8f0;">
-                        <td
-                            style="padding: 12px 16px; font-weight: 600; color: #475569; width: 30%; border-right: 1px solid #e2e8f0;">
-                            Action Required</td>
-                        <td style="padding: 12px 16px; color: #0f172a;">N/A</td>
-                    </tr>
-                    <tr>
-                        <td
-                            style="padding: 12px 16px; font-weight: 600; color: #475569; width: 30%; border-right: 1px solid #e2e8f0;">
-                            Impact</td>
-                        <td style="padding: 12px 16px; color: #0f172a;">N/A</td>
-                    </tr>
-                </table>
+                <div class="issue-box">
+                    Draft Central Electricity Regul atory Commission (Terms and Conditions
+for recognition and issuance of Renewable Energy Certificate for
+Renewable Energy Generation) (Second Amendment) Regulations, 2013
+                </div>
             </div>
 
-            <a href="https://cercind.gov.in/2012/regulation/final_judgement.pdf" class="cta-button">Download Original Document</a>
+            <div class="section">
+                <div class="section-title">
+                    <span>📑 Order / Key Findings</span>
+                </div>
+                <ul class="order-list">
+                    <li>2. Notice is hereby given under sub-sect ion (3) of section 178 of the Act read with</li><li>3. The comments / suggestions / objections received after the stipulated date in the</li>
+                </ul>
+            </div>
+
+            <div class="entities-box">
+                <span class="entities-label">Applicable to:</span> All power sector stakeholders, generating companies, distribution licensees, and transmission licensees.
+            </div>
+
+            <div class="pending-box"><span class="pending-label">⚠️ Pending Matters:</span> Finalization of the regulations/procedure after public consultation and consideration of stakeholder comments.</div>
+
+            <a href="https://cercind.gov.in/2017/draft_reg/PN15.pdf" class="cta-button">Download Original Document</a>
         </div>
         <div class="footer">
-            <p>Generated by OctoFetch powered by Coverbill • 2026-01-17 13:55</p>
+            <p>Generated by OctoFetch powered by Coverbill &bull; 2026-05-28 13:01</p>
         </div>
     </div>
 </body>

@@ -5,3 +5,6 @@ openpyxl
 python-dotenv
 pypdf
 google-generativeai
+python-docx
+pdf2image
+pytesseract
